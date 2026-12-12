@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MELORA SWEETS &amp; COFFEE — Sweet moments, beautiful memories.</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand-logo" aria-label="MELORA SWEETS & COFFEE">
+        <span class="brand-main">MELORA</span>
+        <span class="brand-sub">SWEETS &amp; COFFEE</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Asosiy navigatsiya">
+        <a href="#home" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="#coffee" data-i18n="nav_coffee">Qahvalar</a>
+        <a href="#desserts" data-i18n="nav_desserts">Shirinliklar</a>
+        <a href="#trending" data-i18n="nav_trending">Trendlar</a>
+        <a href="#recipes" data-i18n="nav_recipes">Retseptlar</a>
+        <a href="#giftbox" data-i18n="nav_giftbox">Gift Box</a>
+        <a href="#cakedesigner" data-i18n="nav_cake">Cake Designer</a>
+        <a href="#kitchen" data-i18n="nav_kitchen">Behind the Kitchen</a>
+        <a href="#sweetoftheday" data-i18n="nav_sotd">Sweet of the Day</a>
+        <a href="#about" data-i18n="nav_about">Biz haqimizda</a>
+        <a href="#delivery" data-i18n="nav_delivery">Yetkazib berish</a>
+        <a href="#contact" data-i18n="nav_contact">Aloqa</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" class="icon-btn" id="openSearchBtn" title="Qidiruv" aria-label="Qidiruv">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <button type="button" class="icon-btn" id="openFavBtn" title="Sevimlilar" aria-label="Sevimlilar">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge" id="favBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openCartBtn" title="Savatcha" aria-label="Savatcha">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+
+        <div class="lang-box" role="group" aria-label="Til tanlash">
+          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Kun / Tun rejimi" aria-label="Kun / Tun rejimi">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Menyuni ochish">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO CAROUSEL (5 SLIDES) ================= -->
+  <section id="home" class="hero-section">
+    <div class="hero-carousel" id="heroCarousel">
+      <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1600&q=85');">
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <span class="hero-kicker">MELORA SWEETS &amp; COFFEE</span>
+          <h1>Strawberry Mousse</h1>
+          <p data-i18n="hero_1_desc">Havo kabi yengil qulupnayli muss, oq shokolad jilosi va yumshoq biskvit uyg‘unligi. Sweet moments, beautiful memories.</p>
+          <div class="hero-btns">
+            <a href="#desserts" class="btn btn-primary" data-i18n="btn_explore_desserts">Shirinliklarni ko‘rish</a>
+            <a href="#giftbox" class="btn btn-ghost" data-i18n="btn_build_gift">Gift Box yaratish</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=1600&q=85');">
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <span class="hero-kicker">2026 VIRAL SIGNATURE</span>
+          <h2>Dubai Chocolate</h2>
+          <p data-i18n="hero_2_desc">Qarsildoq qovurilgan kunafa, tabiiy pista pastasi va Belgiya sutli shokoladi bilan to‘ldirilgan eksklyuziv plitka.</p>
+          <div class="hero-btns">
+            <a href="#trending" class="btn btn-primary" data-i18n="btn_view_trending">Trendlarni ko‘rish</a>
+            <a href="#sweetoftheday" class="btn btn-ghost" data-i18n="btn_sweet_day">Kunning shirinligi</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=85');">
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <span class="hero-kicker">SPECIALTY ROASTERY</span>
+          <h2>Premium Coffee</h2>
+          <p data-i18n="hero_3_desc">Yangi qovurilgan arabika donlaridan tayyorlangan 10 xil nafis qahva — Espresso’dan Spanish Latte va Affogato’gacha.</p>
+          <div class="hero-btns">
+            <a href="#coffee" class="btn btn-primary" data-i18n="btn_view_coffee">Qahva menyusi</a>
+            <a href="#cakedesigner" class="btn btn-ghost" data-i18n="btn_cake_studio">Cake Designer</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1627834377411-8da5f4f09de8?auto=format&fit=crop&w=1600&q=85');">
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <span class="hero-kicker">JAPANESE ARTISTRY</span>
+          <h2>Mochi Collection</h2>
+          <p data-i18n="hero_4_desc">Mayin guruch xamirli Matcha, Strawberry va Chocolate mochi — har bir bo‘lagida nafis muvozanat.</p>
+          <div class="hero-btns">
+            <a href="#desserts" class="btn btn-primary" data-i18n="btn_explore_desserts">Shirinliklarni ko‘rish</a>
+            <a href="#recipes" class="btn btn-ghost" data-i18n="btn_open_recipes">Retseptlar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=85');">
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <span class="hero-kicker">HAUTE PATISSERIE</span>
+          <h2>MELORA Special Desserts</h2>
+          <p data-i18n="hero_5_desc">Basque Burnt Cheesecake, Tiramisu, Pistachio Kunafa va Mini Bento tortlar maxsus qutilarda.</p>
+          <div class="hero-btns">
+            <a href="#desserts" class="btn btn-primary" data-i18n="btn_explore_desserts">Shirinliklarni ko‘rish</a>
+            <a href="#contact" class="btn btn-ghost" data-i18n="nav_contact">Aloqa</a>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="Oldingi slayd"><i class="fa-solid fa-chevron-left"></i></button>
+      <button type="button" class="hero-arrow next" id="heroNext" aria-label="Keyingi slayd"><i class="fa-solid fa-chevron-right"></i></button>
+      <div class="hero-dots" id="heroDots"></div>
+    </div>
+  </section>
+
+  <!-- ================= 2026 TRENDING DESSERTS ================= -->
+  <section id="trending" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">2026 HIGHLIGHTS</span>
+        <h2 data-i18n="trending_title">2026 Trending Desserts</h2>
+        <p data-i18n="trending_sub">Eng ko‘p izlanayotgan va sevimli shirinliklarimiz — NEW, TRENDING va POPULAR belgilarida.</p>
+      </div>
+      <div class="cards-grid" id="trendingGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= SWEET OF THE DAY ================= -->
+  <section id="sweetoftheday" class="section sotd-section">
+    <div class="container">
+      <div class="sotd-card" id="sweetOfTheDayBox"></div>
+    </div>
+  </section>
+
+  <!-- ================= COFFEE COLLECTION (10 ITEMS) ================= -->
+  <section id="coffee" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">BARISTA SELECTION • 10</span>
+        <h2 data-i18n="coffee_title">Coffee Collection — 10 ta Qahva</h2>
+        <p data-i18n="coffee_sub">Har bir qahvaning tarkibi, hajmi, ta'mi, kaloriyasi va tayyorlanish usuli ko‘rsatilgan.</p>
+      </div>
+      <div class="cards-grid" id="coffeeGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= DESSERT COLLECTION + SEARCH & FILTER (20 ITEMS) ================= -->
+  <section id="desserts" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">ARTISAN PATISSERIE • 20</span>
+        <h2 data-i18n="desserts_title">Dessert Collection — 20 ta Shirinlik</h2>
+        <p data-i18n="desserts_sub">Qidiruv, kategoriya, narx, mashhurlik va yangi mahsulotlar bo‘yicha filtrlash va saralash.</p>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="search-input-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="catalogSearch" data-i18n-placeholder="search_placeholder" placeholder="Qahva, shirinlik yoki retsept qidiring..." />
+        </div>
+
+        <select id="filterCategory" aria-label="Kategoriya">
+          <option value="all" data-i18n="opt_all_cat">Barcha mahsulotlar (30)</option>
+          <option value="coffee" data-i18n="opt_coffee">Qahvalar (10)</option>
+          <option value="dessert" data-i18n="opt_dessert">Shirinliklar (20)</option>
+          <option value="mousse" data-i18n="opt_mousse">Mousse</option>
+          <option value="mochi" data-i18n="opt_mochi">Mochi</option>
+          <option value="cheesecake" data-i18n="opt_cheesecake">Cheesecake</option>
+          <option value="cake" data-i18n="opt_cake">Cake &amp; Tart</option>
+          <option value="pastry" data-i18n="opt_pastry">Macarons, Éclair, Choux &amp; Croissant</option>
+        </select>
+
+        <select id="filterPrice" aria-label="Narx oralig‘i">
+          <option value="all" data-i18n="opt_price_all">Barcha narxlar</option>
+          <option value="under35">35 000 so‘mgacha</option>
+          <option value="35to55">35 000 – 55 000 so‘m</option>
+          <option value="over55">55 000 so‘mdan yuqori</option>
+        </select>
+
+        <select id="filterTag" aria-label="Holat">
+          <option value="all" data-i18n="opt_tag_all">Barcha belgilar</option>
+          <option value="NEW">NEW (Yangi)</option>
+          <option value="TRENDING">TRENDING</option>
+          <option value="POPULAR">POPULAR</option>
+        </select>
+
+        <select id="sortCatalog" aria-label="Saralash">
+          <option value="popular" data-i18n="sort_popular">Eng mashhur</option>
+          <option value="price-asc" data-i18n="sort_cheap">Eng arzon</option>
+          <option value="price-desc" data-i18n="sort_expensive">Eng qimmat</option>
+          <option value="newest" data-i18n="sort_newest">Yangi mahsulotlar</option>
+        </select>
+      </div>
+
+      <div class="cards-grid" id="dessertsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= RECIPES (ALL 20 DESSERTS) ================= -->
+  <section id="recipes" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">MELORA RECIPE BOOK</span>
+        <h2 data-i18n="recipes_title">Retseptlar — 20 ta Shirinlik</h2>
+        <p data-i18n="recipes_sub">Har bir shirinlik uchun batafsil masalliqlar, miqdor, tayyorlash vaqti, murakkablik, bosqichlar va bezash usuli.</p>
+      </div>
+      <div class="recipe-tabs" id="recipeTabs"></div>
+      <div class="recipe-panel" id="recipePanel"></div>
+    </div>
+  </section>
+
+  <!-- ================= GIFT BOX DESIGNER ================= -->
+  <section id="giftbox" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">BESPOKE GIFT BOX</span>
+        <h2 data-i18n="gift_title">Shaxsiy Sovg‘a Qutisini Yarating</h2>
+        <p data-i18n="gift_sub">Quti hajmi, rangi, lenta, ichidagi shirinlik/qahva va tabriknomani tanlang — preview va narx real vaqtda yangilanadi.</p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="studio-controls">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="gbSize" data-i18n="gb_size_lbl">1. Quti hajmi</label>
+              <select id="gbSize">
+                <option value="Small" data-price="15000">Small (+15 000 so‘m)</option>
+                <option value="Medium" data-price="25000" selected>Medium (+25 000 so‘m)</option>
+                <option value="Large" data-price="38000">Large (+38 000 so‘m)</option>
+                <option value="Premium" data-price="55000">Premium (+55 000 so‘m)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="gbColor" data-i18n="gb_color_lbl">2. Quti rangi</label>
+              <select id="gbColor">
+                <option value="pink" selected>Pushti</option>
+                <option value="white">Oq</option>
+                <option value="cream">Krem</option>
+                <option value="brown">Jigarrang</option>
+                <option value="red">Qizil</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="gbRibbon" data-i18n="gb_ribbon_lbl">3. Sovg‘a lentasi</label>
+              <select id="gbRibbon">
+                <option value="Satin Rose" selected>Satin Rose lenta</option>
+                <option value="Champagne Gold">Champagne Gold lenta</option>
+                <option value="Velvet Cocoa">Velvet Cocoa lenta</option>
+                <option value="Ivory Silk">Ivory Silk lenta</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="gbQty" data-i18n="gb_qty_lbl">4. Ichidagi mahsulotlar soni</label>
+              <input type="number" id="gbQty" min="1" max="12" value="4" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="gb_items_lbl">5. Ichiga mahsulotlar tanlang</label>
+            <div class="checklist-wrap" id="gbItemsList">
+              <label class="check-chip"><input type="checkbox" value="Macarons" data-unit="28000" checked /> <span>Macarons</span></label>
+              <label class="check-chip"><input type="checkbox" value="Mochi" data-unit="32000" checked /> <span>Mochi</span></label>
+              <label class="check-chip"><input type="checkbox" value="Mini Cakes" data-unit="48000" /> <span>Mini Cakes</span></label>
+              <label class="check-chip"><input type="checkbox" value="Chocolate" data-unit="45000" checked /> <span>Chocolate</span></label>
+              <label class="check-chip"><input type="checkbox" value="Cookies" data-unit="24000" /> <span>Cookies</span></label>
+              <label class="check-chip"><input type="checkbox" value="Strawberry Desserts" data-unit="42000" /> <span>Strawberry Desserts</span></label>
+              <label class="check-chip"><input type="checkbox" value="Coffee" data-unit="29000" /> <span>Coffee</span></label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="gbNote" data-i18n="gb_note_lbl">6. Maxsus tabriknoma matni</label>
+            <textarea id="gbNote" rows="2" maxlength="140">Sweet moments, beautiful memories. Sizga eng shirin tilaklar bilan!</textarea>
+          </div>
+
+          <div class="price-summary-bar">
+            <span data-i18n="est_total">Taxminiy narx:</span>
+            <strong id="gbTotalPrice">0 so‘m</strong>
+          </div>
+
+          <button type="button" class="btn btn-primary full-w" id="addGiftBoxBtn" data-i18n="btn_add_giftbox">
+            Tayyor Gift Box’ni savatchaga qo‘shish
+          </button>
+        </div>
+
+        <div class="studio-preview-col">
+          <div class="giftbox-visual" id="giftBoxPreview">
+            <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=85" alt="MELORA Gift Box" id="gbPreviewImg" onerror="handleImgFallback(this, 'gift')" />
+            <div class="gb-ribbon-banner" id="gbRibbonBadge">Satin Rose • Medium</div>
+            <div class="gb-contents-box">
+              <h4 id="gbPreviewTitle">MELORA Gift Box</h4>
+              <p id="gbPreviewItems">Macarons, Mochi, Chocolate (x4)</p>
+              <blockquote id="gbPreviewNote">“Sweet moments, beautiful memories. Sizga eng shirin tilaklar bilan!”</blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BIRTHDAY CAKE DESIGNER ================= -->
+  <section id="cakedesigner" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">CUSTOM CELEBRATION CAKES</span>
+        <h2 data-i18n="cake_title">Birthday Cake Designer — O‘z Tortingni Yarat</h2>
+        <p data-i18n="cake_sub">Tort hajmi, ta'mi, rangi, krem rangi, bezaklar, mevalar, shamlar, yozuv va sanani tanlang.</p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="studio-controls">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="ckSize">Tort hajmi</label>
+              <select id="ckSize">
+                <option value="1 kg (6–8 kishi)" data-price="160000" selected>1 kg (160 000 so‘m)</option>
+                <option value="1.5 kg (10–12 kishi)" data-price="230000">1.5 kg (230 000 so‘m)</option>
+                <option value="2 kg (14–18 kishi)" data-price="310000">2 kg (310 000 so‘m)</option>
+                <option value="3 kg (22–28 kishi)" data-price="450000">3 kg (450 000 so‘m)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ckFlavor">Tort ta'mi</label>
+              <select id="ckFlavor">
+                <option value="Strawberry Vanilla Cream" selected>Strawberry Vanilla Cream</option>
+                <option value="Belgian Dark Chocolate">Belgian Dark Chocolate</option>
+                <option value="Pistachio Raspberry">Pistachio Raspberry</option>
+                <option value="Lotus Caramel">Lotus Caramel</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="ckColor">Tort rangi</label>
+              <select id="ckColor">
+                <option value="#F7D6DC" selected>Pastel Pushti</option>
+                <option value="#FFFDF9">Oq</option>
+                <option value="#F5E8D3">Krem</option>
+                <option value="#5C3A28">Shokolad</option>
+                <option value="#E8D8C8">Bej</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ckCream">Krem rangi</label>
+              <select id="ckCream">
+                <option value="#FFF9F5" selected>Krem oq</option>
+                <option value="#F3C6D0">Pushti krem</option>
+                <option value="#D9B99B">Karamel krem</option>
+                <option value="#4A2E1B">Kakao krem</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="ckDecor">Bezaklar</label>
+              <select id="ckDecor" data-add="20000">
+                <option value="Gold Leaf & Pearls" selected>Oltin barg va marvarid (+20 000)</option>
+                <option value="Macaron Crown">Macaron bezagi (+25 000)</option>
+                <option value="Minimalist Ribbon">Minimalist lenta (+10 000)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ckFruit">Mevalar</label>
+              <select id="ckFruit" data-add="18000">
+                <option value="Fresh Strawberries" selected>Yangi qulupnay (+18 000)</option>
+                <option value="Raspberries & Figs">Malina va anjir (+22 000)</option>
+                <option value="Mango & Passionfruit">Mango va marakuya (+20 000)</option>
+                <option value="No Fruit">Mevasiz (0)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="ckCandles">Shamlar</label>
+              <select id="ckCandles" data-add="12000">
+                <option value="Gold Spiral Candles" selected>Oltin shamlar (+12 000)</option>
+                <option value="Number Candle">Raqamli sham (+15 000)</option>
+                <option value="None">Shamsiz</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ckDesign">Tort dizayni</label>
+              <select id="ckDesign">
+                <option value="Korean Vintage Lambeth" selected>Korean Vintage Lambeth</option>
+                <option value="Modern Smooth Glaze">Modern Smooth Glaze</option>
+                <option value="Botanical Floral">Botanical Floral</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="ckText">Ustiga yoziladigan matn</label>
+              <input type="text" id="ckText" maxlength="45" value="Happy Birthday, Melora!" />
+            </div>
+
+            <div class="form-group">
+              <label for="ckDate">Buyurtma sanasi</label>
+              <input type="date" id="ckDate" />
+            </div>
+          </div>
+
+          <div class="price-summary-bar">
+            <span data-i18n="cake_total">Tort narxi:</span>
+            <strong id="ckTotalPrice">0 so‘m</strong>
+          </div>
+
+          <button type="button" class="btn btn-primary full-w" id="addCustomCakeBtn" data-i18n="btn_add_cake">
+            Yaratilgan tortni savatchaga qo‘shish
+          </button>
+        </div>
+
+        <div class="studio-preview-col">
+          <div class="cake-preview-card" id="cakePreviewCard">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=85" alt="Birthday Cake Design" onerror="handleImgFallback(this, 'cake')" />
+            <div class="cake-swatch-bar">
+              <span class="swatch"><i id="swCake"></i> Tort rangi</span>
+              <span class="swatch"><i id="swCream"></i> Krem</span>
+            </div>
+            <div class="cake-live-banner" id="cakeBanner">
+              <div class="cake-topper" id="ckPreviewCandles">🕯️ Gold Spiral Candles</div>
+              <h4 id="ckPreviewText">Happy Birthday, Melora!</h4>
+              <p id="ckPreviewMeta">1 kg • Strawberry Vanilla Cream • Fresh Strawberries</p>
+              <small id="ckPreviewDate"></small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BEHIND THE KITCHEN ================= -->
+  <section id="kitchen" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">MELORA ATELIER PROCESS</span>
+        <h2 data-i18n="kitchen_title">Behind the Kitchen — Oshxonamiz Sirlari</h2>
+        <p data-i18n="kitchen_sub">Tayyorlanish bosqichlari va masalliqlar. Video mavjud bo‘lmaganda haqiqiy rasmli retsept sahifasiga o‘ting.</p>
+      </div>
+      <div class="kitchen-grid" id="kitchenGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= BONUS CLUB & PROMO CODES ================= -->
+  <section id="bonus" class="section bonus-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">LOYALTY &amp; REWARDS (DEMO)</span>
+        <h2 data-i18n="bonus_title">MELORA BONUS CLUB</h2>
+        <p data-i18n="bonus_sub">Promo-kodlar (WELCOME10 — 10%, MELORA15 — 15%) va bonus ballar demo rejimda LocalStorage’da saqlanadi.</p>
+      </div>
+
+      <div class="bonus-perks-grid">
+        <div class="perk-card"><strong>10%</strong><p>Birinchi buyurtmaga chegirma (<code>WELCOME10</code>)</p></div>
+        <div class="perk-card"><strong>15%</strong><p>Tug‘ilgan kun / maxsus taklif (<code>MELORA15</code>)</p></div>
+        <div class="perk-card"><strong>100 ball</strong><p>100 ball to‘planganda maxsus sovg‘a</p></div>
+        <div class="perk-card"><strong>5+1</strong><p>5 ta buyurtmadan keyin bonus desert &amp; 2 qahva taklifi</p></div>
+      </div>
+
+      <div class="bonus-status-bar" id="bonusStatusBar"></div>
+    </div>
+  </section>
+
+  <!-- ================= DELIVERY & ORDER TRACKER (DEMO) ================= -->
+  <section id="delivery" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">DELIVERY &amp; ORDERS (DEMO)</span>
+        <h2 data-i18n="delivery_title">Yetkazib Berish va Buyurtmalar</h2>
+        <p data-i18n="delivery_sub">Buyurtma holatlari (1. Qabul qilindi → 2. Tayyorlanmoqda → 3. Kuryerga topshirildi → 4. Yetkazib berildi) lokal demo rejimda ishlaydi.</p>
+      </div>
+      <div id="ordersHistoryBox" class="orders-box"></div>
+    </div>
+  </section>
+
+  <!-- ================= CUSTOMER REVIEWS (DEMO) ================= -->
+  <section id="reviews" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">REVIEWS • DEMO SAMPLES</span>
+        <h2 data-i18n="reviews_title">Mijozlar Sharhlari</h2>
+        <p data-i18n="reviews_sub">Quyidagi sharhlar namuna (demo) ko‘rinishida keltirilgan; o‘z sharhingizni ham qoldirishingiz mumkin.</p>
+      </div>
+
+      <div class="reviews-layout">
+        <div class="reviews-list" id="reviewsList"></div>
+        <form class="review-form" id="reviewForm">
+          <h3 data-i18n="write_review">Sharh qoldirish (Demo)</h3>
+          <div class="form-group">
+            <label for="revName">Ismingiz</label>
+            <input type="text" id="revName" required placeholder="Aziza" />
+          </div>
+          <div class="form-group">
+            <label for="revRating">Reyting</label>
+            <select id="revRating">
+              <option value="5">★★★★★ (5)</option>
+              <option value="4">★★★★☆ (4)</option>
+              <option value="3">★★★☆☆ (3)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="revText">Sharh matni</label>
+            <textarea id="revText" rows="3" required placeholder="Qahva va shirinliklar haqida fikringiz..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full-w" data-i18n="btn_send_review">Sharhni qo‘shish</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT US & FAQ ================= -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-card">
+        <div>
+          <span class="section-tag">OUR STORY &amp; COFFEE CULTURE</span>
+          <h2 data-i18n="about_title">MELORA Haqimizda</h2>
+          <p data-i18n="about_p1">MELORA SWEETS &amp; COFFEE — har bir lahzani shirin xotiraga aylantirish g‘oyasi asosida yaratilgan studiya. Biz yangi qovurilgan arabika qahvalari va qo‘l mehnati fransuz-yapon uslubidagi shirinliklarni birlashtiramiz.</p>
+          <p data-i18n="about_p2">Tabiiy sariyog‘, haqiqiy pista, sarxil rezavorlar va muvozanatli shakar — har bir retseptimizning asosiy qoidasi.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=85" alt="MELORA Coffee & Sweets Interior" onerror="handleImgFallback(this, 'cafe')" />
+      </div>
+
+      <div class="faq-block" id="faq">
+        <h3 class="sub-title" data-i18n="faq_title">Ko‘p So‘raladigan Savollar (FAQ)</h3>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">GET IN TOUCH</span>
+        <h2 data-i18n="contact_title">Aloqa</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <p><i class="fa-solid fa-phone"></i> +998 90 123 45 67</p>
+          <p><i class="fa-solid fa-envelope"></i> hello@melorasweets.uz</p>
+          <p><i class="fa-brands fa-instagram"></i> @melora.sweets.coffee</p>
+          <p><i class="fa-brands fa-telegram"></i> @melora_sweets_bot</p>
+          <p><i class="fa-solid fa-location-dot"></i> Toshkent sh., Mirobod / Yunusobod ko‘chalari</p>
+          <p><i class="fa-regular fa-clock"></i> 08:30 – 23:00 (Har kuni)</p>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="ctName">Ismingiz</label>
+            <input type="text" id="ctName" required />
+          </div>
+          <div class="form-group">
+            <label for="ctEmail">Email yoki Telefon</label>
+            <input type="text" id="ctEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="ctMsg">Xabar</label>
+            <textarea id="ctMsg" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full-w" data-i18n="btn_send_msg">Xabar yuborish (Demo)</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo footer-logo">
+          <span class="brand-main">MELORA</span>
+          <span class="brand-sub">SWEETS &amp; COFFEE</span>
+        </div>
+        <p class="footer-slogan">“Sweet moments, beautiful memories.”</p>
+        <p class="footer-copy-text" data-i18n="footer_about">Nafis qahvalar, shirinliklar, Gift Box va buyurtma tortlar studiyasi.</p>
+      </div>
+
+      <div>
+        <h4 data-i18n="footer_links">Bo‘limlar</h4>
+        <a href="#coffee" data-i18n="nav_coffee">Qahvalar</a>
+        <a href="#desserts" data-i18n="nav_desserts">Shirinliklar</a>
+        <a href="#recipes" data-i18n="nav_recipes">Retseptlar</a>
+        <a href="#giftbox" data-i18n="nav_giftbox">Gift Box</a>
+        <a href="#cakedesigner" data-i18n="nav_cake">Cake Designer</a>
+        <a href="#kitchen" data-i18n="nav_kitchen">Behind the Kitchen</a>
+      </div>
+
+      <div>
+        <h4 data-i18n="footer_more">Ma’lumot</h4>
+        <a href="#trending" data-i18n="nav_trending">Trendlar</a>
+        <a href="#sweetoftheday" data-i18n="nav_sotd">Sweet of the Day</a>
+        <a href="#about" data-i18n="nav_about">Biz haqimizda</a>
+        <a href="#delivery" data-i18n="nav_delivery">Yetkazib berish</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" data-i18n="nav_contact">Aloqa</a>
+      </div>
+
+      <div>
+        <h4 data-i18n="contact_title">Aloqa</h4>
+        <p>+998 90 123 45 67</p>
+        <p>hello@melorasweets.uz</p>
+        <p>Instagram: @melora.sweets.coffee</p>
+        <p>Telegram: @melora_sweets_bot</p>
+        <p>08:30 – 23:00</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MELORA SWEETS &amp; COFFEE. Barcha huquqlar himoyalangan. (Demo rejim — to‘lov va server bazasi ulanmagan)</p>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS (DETAIL / FAVORITES / CART) ================= -->
+  <div class="modal" id="detailModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="detailModal"></div>
+    <div class="modal-box modal-lg">
+      <button type="button" class="modal-close" data-close="detailModal"><i class="fa-solid fa-xmark"></i></button>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="favModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="favModal"></div>
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close="favModal"><i class="fa-solid fa-xmark"></i></button>
+      <h3 data-i18n="fav_title">Sevimlilar</h3>
+      <div id="favModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="cartModal"></div>
+    <div class="modal-box modal-lg">
+      <button type="button" class="modal-close" data-close="cartModal"><i class="fa-solid fa-xmark"></i></button>
+      <h3 data-i18n="cart_title">Savatcha va Buyurtma (Demo)</h3>
+      <div class="cart-grid">
+        <div>
+          <div id="cartItemsList"></div>
+          <div class="promo-row">
+            <input type="text" id="promoInput" placeholder="Promo-kod: WELCOME10 yoki MELORA15" />
+            <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn" data-i18n="btn_apply">Qo‘llash</button>
+          </div>
+          <div class="cart-totals" id="cartTotalsBox"></div>
+        </div>
+
+        <form id="deliveryOrderForm" class="order-form">
+          <h4 data-i18n="delivery_form_title">Yetkazib berish ma’lumotlari</h4>
+          <div class="form-group">
+            <label for="delName">Ism *</label>
+            <input type="text" id="delName" required />
+          </div>
+          <div class="form-group">
+            <label for="delPhone">Telefon *</label>
+            <input type="tel" id="delPhone" required />
+          </div>
+          <div class="form-group">
+            <label for="delAddress">Manzil *</label>
+            <input type="text" id="delAddress" required />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="delDate">Sana *</label>
+              <input type="date" id="delDate" required />
+            </div>
+            <div class="form-group">
+              <label for="delTime">Vaqt *</label>
+              <input type="text" id="delTime" value="14:00 – 16:00" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="delNote">Buyurtma izohi</label>
+            <textarea id="delNote" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full-w" data-i18n="btn_place_demo_order">Buyurtma berish (Demo)</button>
+          <p class="demo-disclaimer" data-i18n="demo_note">Eslatma: Demo rejim — haqiqiy onlayn to‘lov yoki tashqi server bazasi ulanmagan.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="./index.js"></script>
+</body>
+</html>
